@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes, demo e gráfico (100% offline)
+        run: |
+          rustc --version
+          cargo test
+          cargo build --release
+          chmod +x bin/ara183
+          ./bin/ara183 demo
+          ./bin/ara183 recomendar exemplo/tarefa.json
+          ./bin/ara183 grafico /tmp/ara183-grafico.svg
+          diff assets/grafico.svg /tmp/ara183-grafico.svg
