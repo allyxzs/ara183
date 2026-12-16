@@ -1,0 +1,18 @@
+[package]
+name = "ara183"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 183 Ferramentas Essenciais — uso seguro das ferramentas mais comuns, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara183"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara183"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
